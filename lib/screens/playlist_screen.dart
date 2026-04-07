@@ -52,16 +52,16 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 30, 215, 96),
+        backgroundColor: const Color(0xFF1DB954),
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           widget.playlistName,
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style:
+              const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
       ),
       body: Column(
         children: [
-          // Playlist header
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(24),
@@ -70,7 +70,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  const Color.fromARGB(255, 30, 215, 96).withOpacity(0.3),
+                  const Color(0xFF1DB954).withOpacity(0.3),
                   Colors.black,
                 ],
               ),
@@ -84,7 +84,8 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                     color: Colors.grey[900],
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.queue_music, color: Color.fromARGB(255, 30, 215, 96), size: 60),
+                  child: const Icon(Icons.queue_music_rounded,
+                      color: Color(0xFF1DB954), size: 60),
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -92,28 +93,31 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                   style: TextStyle(color: Colors.grey[400], fontSize: 14),
                 ),
                 const SizedBox(height: 12),
-                // Play all button
                 ElevatedButton.icon(
                   onPressed: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => PlayerScreen(songs: songs, initialIndex: 0),
+                        builder: (context) =>
+                            PlayerScreen(songs: songs, initialIndex: 0),
                       ),
                     ).then((_) => _loadFavorites());
                   },
                   icon: const Icon(Icons.play_arrow, color: Colors.black),
-                  label: const Text("Play All", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+                  label: const Text("Play All",
+                      style: TextStyle(
+                          color: Colors.black, fontWeight: FontWeight.bold)),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color.fromARGB(255, 30, 215, 96),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                    padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+                    backgroundColor: const Color(0xFF1DB954),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20)),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 32, vertical: 12),
                   ),
                 ),
               ],
             ),
           ),
-          // Song list
           Expanded(
             child: ListView.builder(
               itemCount: songs.length,
@@ -132,7 +136,8 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                   ),
                   title: Text(
                     song.title,
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                        color: Colors.white, fontWeight: FontWeight.w600),
                   ),
                   subtitle: Text(
                     song.artist,
@@ -140,8 +145,10 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                   ),
                   trailing: IconButton(
                     icon: Icon(
-                      isFav ? Icons.favorite : Icons.favorite_border,
-                      color: isFav ? const Color.fromARGB(255, 30, 215, 96) : Colors.grey,
+                      isFav
+                          ? Icons.favorite_rounded
+                          : Icons.favorite_border_rounded,
+                      color: isFav ? const Color(0xFF1DB954) : Colors.grey,
                     ),
                     onPressed: () => _toggleFavorite(song),
                   ),
@@ -149,7 +156,8 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => PlayerScreen(songs: songs, initialIndex: index),
+                        builder: (context) =>
+                            PlayerScreen(songs: songs, initialIndex: index),
                       ),
                     ).then((_) => _loadFavorites());
                   },
