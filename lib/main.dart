@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/splash_screen.dart';
+import 'screens/game_splash_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,17 +13,17 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Spotify Clone',
+      title: 'Color Blitz Game',
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: Colors.black,
-        primaryColor: const Color.fromARGB(255, 30, 215, 96),
+        scaffoldBackgroundColor: const Color(0xFF0B0C10),
+        primaryColor: const Color(0xFF66FCF1),
         colorScheme: const ColorScheme.dark(
-          primary: Color.fromARGB(255, 30, 215, 96),
-          secondary: Color.fromARGB(255, 30, 215, 96),
+          primary: Color(0xFF66FCF1),
+          secondary: Color(0xFF45A29E),
         ),
       ),
-      home: const SplashScreen(),
+      home: const GameSplashScreen(),
     );
   }
 }

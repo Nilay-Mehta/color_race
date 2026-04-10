@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/db_service.dart';
 import '../models/song.dart';
+import '../widgets/cover_art.dart';
 import 'player_screen.dart';
 
 class FavoritesScreen extends StatefulWidget {
@@ -12,6 +13,18 @@ class FavoritesScreen extends StatefulWidget {
 
 class _FavoritesScreenState extends State<FavoritesScreen> {
   List<Map<String, dynamic>> favorites = [];
+  String _imageFor(String title) {
+    for (final song in allSongs) {
+      if (song.title == title) return song.imagePath;
+    }
+    return "assets/images/albums/album_1.jpg";
+  }
+  Song? _songByTitle(String title) {
+    for (final song in allSongs) {
+      if (song.title == title) return song;
+    }
+    return null;
+  }
 
   @override
   void initState() {
@@ -79,6 +92,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                     title: f['title'],
                                     artist: f['artist'],
                                     url: f['url'],
+                                    imagePath: _imageFor(f['title']),
+                                    album: _songByTitle(f['title'])?.album ?? "Favorites",
+                                    year: _songByTitle(f['title'])?.year ?? DateTime.now().year,
+                                    accentColor: _songByTitle(f['title'])?.accentColor,
                                   ))
                               .toList();
                           Navigator.push(
@@ -114,9 +131,11 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                         ),
                         onDismissed: (_) => _removeFavorite(fav['title'], fav['artist']),
                         child: ListTile(
-                          leading: CircleAvatar(
-                            backgroundColor: Colors.grey[850],
-                            child: const Icon(Icons.music_note, color: Color.fromARGB(255, 30, 215, 96)),
+                          leading: CoverArt(
+                            path: _imageFor(fav['title']),
+                            width: 48,
+                            height: 48,
+                            radius: 8,
                           ),
                           title: Text(
                             fav['title'],
@@ -135,6 +154,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                               title: fav['title'],
                               artist: fav['artist'],
                               url: fav['url'],
+                              imagePath: _imageFor(fav['title']),
+                              album: _songByTitle(fav['title'])?.album ?? "Favorites",
+                              year: _songByTitle(fav['title'])?.year ?? DateTime.now().year,
+                              accentColor: _songByTitle(fav['title'])?.accentColor,
                             );
                             Navigator.push(
                               context,

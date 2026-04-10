@@ -1,9 +1,19 @@
 import 'package:flutter/material.dart';
+import 'cover_art.dart';
 
 class PlaylistCard extends StatelessWidget {
   final String title;
+  final String imagePath;
+  final String subtitle;
+  final Color moodColor;
 
-  const PlaylistCard({super.key, required this.title});
+  const PlaylistCard({
+    super.key,
+    required this.title,
+    required this.imagePath,
+    required this.subtitle,
+    required this.moodColor,
+  });
 
   IconData get _icon {
     switch (title) {
@@ -20,81 +30,69 @@ class PlaylistCard extends StatelessWidget {
     }
   }
 
-  List<Color> get _gradient {
-    switch (title) {
-      case "Top Hits":
-        return [const Color(0xFFFF6B35), const Color(0xFFFF1744)];
-      case "Chill Vibes":
-        return [const Color(0xFF1A237E), const Color(0xFF7B1FA2)];
-      case "Workout Mix":
-        return [const Color(0xFFE65100), const Color(0xFFBF360C)];
-      case "Focus Flow":
-        return [const Color(0xFF00695C), const Color(0xFF1B5E20)];
-      default:
-        return [Colors.grey[850]!, Colors.grey[900]!];
-    }
-  }
-
-  String get _subtitle {
-    switch (title) {
-      case "Top Hits":
-        return "4 songs • Charts";
-      case "Chill Vibes":
-        return "4 songs • Relax";
-      case "Workout Mix":
-        return "4 songs • Energy";
-      case "Focus Flow":
-        return "4 songs • Study";
-      default:
-        return "Tap to play";
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: _gradient,
-        ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: _gradient[0].withOpacity(0.4),
+            color: moodColor.withOpacity(0.28),
             blurRadius: 12,
             offset: const Offset(0, 6),
           ),
         ],
       ),
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
         children: [
+          const Positioned.fill(child: SizedBox()),
+          Positioned.fill(
+            child: CoverArt(
+              path: imagePath,
+              width: double.infinity,
+              height: double.infinity,
+              radius: 16,
+            ),
+          ),
           Container(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.15),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(16),
+              gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Colors.transparent, Colors.black87],
+              ),
             ),
-            child: Icon(_icon, color: Colors.white, size: 28),
-          ),
-          const Spacer(),
-          Text(
-            title,
-            style: const TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-              letterSpacing: 0.3,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(5),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.15),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(_icon, color: Colors.white, size: 18),
+                ),
+                const Spacer(),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                    letterSpacing: 0.3,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style:
+                      TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 9),
+                ),
+              ],
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            _subtitle,
-            style:
-                TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 11),
           ),
         ],
       ),

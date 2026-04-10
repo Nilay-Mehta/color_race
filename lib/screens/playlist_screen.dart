@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/song.dart';
 import '../services/db_service.dart';
+import '../widgets/cover_art.dart';
 import 'player_screen.dart';
 
 class PlaylistScreen extends StatefulWidget {
@@ -17,7 +18,10 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
 
   List<Song> get _songs {
     final indices = playlistSongs[widget.playlistName] ?? [];
-    return indices.map((i) => allSongs[i]).toList();
+    return indices
+        .where((i) => i >= 0 && i < allSongs.length)
+        .map((i) => allSongs[i])
+        .toList();
   }
 
   @override
@@ -48,6 +52,10 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
   @override
   Widget build(BuildContext context) {
     final songs = _songs;
+    final coverImage =
+        playlistImages[widget.playlistName] ?? "assets/images/playlists/top_hits.jpg";
+    final subtitle =
+        playlistSubtitles[widget.playlistName] ?? "A fresh mix for your day";
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -70,24 +78,26 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  const Color(0xFF1DB954).withOpacity(0.3),
+                  const Color(0xFF1DB954).withOpacity(0.38),
                   Colors.black,
                 ],
               ),
             ),
             child: Column(
               children: [
-                Container(
-                  width: 120,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[900],
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const Icon(Icons.queue_music_rounded,
-                      color: Color(0xFF1DB954), size: 60),
+                CoverArt(
+                  path: coverImage,
+                  width: 170,
+                  height: 170,
+                  radius: 12,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 14),
+                Text(
+                  subtitle,
+                  style: TextStyle(color: Colors.grey[300], fontSize: 13),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
                 Text(
                   "${songs.length} songs",
                   style: TextStyle(color: Colors.grey[400], fontSize: 14),
@@ -127,12 +137,11 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                 final isFav = _favoriteKeys.contains(key);
 
                 return ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: Colors.grey[850],
-                    child: Text(
-                      "${index + 1}",
-                      style: const TextStyle(color: Colors.white),
-                    ),
+                  leading: CoverArt(
+                    path: song.imagePath,
+                    width: 52,
+                    height: 52,
+                    radius: 8,
                   ),
                   title: Text(
                     song.title,
@@ -140,7 +149,7 @@ class _PlaylistScreenState extends State<PlaylistScreen> {
                         color: Colors.white, fontWeight: FontWeight.w600),
                   ),
                   subtitle: Text(
-                    song.artist,
+                    "${song.artist} • ${song.album}",
                     style: TextStyle(color: Colors.grey[500]),
                   ),
                   trailing: IconButton(

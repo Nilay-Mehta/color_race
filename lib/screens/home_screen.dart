@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/song.dart';
 import '../widgets/playlist_card.dart';
+import '../widgets/cover_art.dart';
 import '../services/location_service.dart';
 import 'playlist_screen.dart';
 import 'favorites_screen.dart';
@@ -9,7 +10,6 @@ import 'login_screen.dart';
 import 'player_screen.dart';
 import 'stats_screen.dart';
 import 'visualizer_screen.dart';
-import 'chatbot_screen.dart';
 import 'chatbot_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -31,6 +31,13 @@ class _HomeScreenState extends State<HomeScreen> {
     "Workout Mix",
     "Focus Flow",
   ];
+
+  String _playlistImage(String name) =>
+      playlistImages[name] ?? "assets/images/playlists/top_hits.jpg";
+  String _playlistSubtitle(String name) =>
+      playlistSubtitles[name] ?? "Fresh picks for you";
+  Color _playlistMood(String name) =>
+      Color(playlistMoodColors[name] ?? 0xFF1DB954);
 
   @override
   void initState() {
@@ -184,14 +191,11 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               child: Row(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.15),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(Icons.bolt_rounded,
-                        color: Colors.white, size: 28),
+                  CoverArt(
+                    path: _playlistImage(_suggestedPlaylist),
+                    width: 52,
+                    height: 52,
+                    radius: 12,
                   ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -216,6 +220,16 @@ class _HomeScreenState extends State<HomeScreen> {
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          _playlistSubtitle(_suggestedPlaylist),
+                          style: TextStyle(
+                            color: Colors.white.withOpacity(0.8),
+                            fontSize: 12,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ),
@@ -257,7 +271,7 @@ class _HomeScreenState extends State<HomeScreen> {
               crossAxisCount: 2,
               crossAxisSpacing: 12,
               mainAxisSpacing: 12,
-              childAspectRatio: 1.1,
+              childAspectRatio: 1.85,
             ),
             itemBuilder: (context, index) {
               return GestureDetector(
@@ -265,7 +279,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   context,
                   _fadeRoute(PlaylistScreen(playlistName: playlists[index])),
                 ),
-                child: PlaylistCard(title: playlists[index]),
+                child: PlaylistCard(
+                  title: playlists[index],
+                  imagePath: _playlistImage(playlists[index]),
+                  subtitle: _playlistSubtitle(playlists[index]),
+                  moodColor: _playlistMood(playlists[index]),
+                ),
               );
             },
           ),
@@ -298,42 +317,47 @@ class _HomeScreenState extends State<HomeScreen> {
                     )),
                   ),
                   child: Container(
-                    width: 150,
+                    width: 190,
                     margin: const EdgeInsets.only(right: 12),
                     decoration: BoxDecoration(
-                      color: Colors.grey[900],
+                      color: const Color(0xFF121212),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: Colors.grey[800]!, width: 0.5),
                     ),
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
+                    padding: const EdgeInsets.all(10),
+                    child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Row(
-                          children: [
-                            const Icon(Icons.music_note_rounded,
-                                color: Color(0xFF1DB954), size: 16),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
+                        CoverArt(
+                          path: allSongs[index].imagePath,
+                          width: 56,
+                          height: 56,
+                          radius: 8,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
                                 allSongs[index].title,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12,
                                 ),
                                 overflow: TextOverflow.ellipsis,
                               ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          allSongs[index].artist,
-                          style:
-                              TextStyle(color: Colors.grey[500], fontSize: 11),
-                          overflow: TextOverflow.ellipsis,
+                              const SizedBox(height: 6),
+                              Text(
+                                allSongs[index].artist,
+                                style:
+                                    TextStyle(color: Colors.grey[500], fontSize: 10),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -493,20 +517,20 @@ class _HomeScreenState extends State<HomeScreen> {
                       final song = _filteredSongs[index];
                       return ListTile(
                         contentPadding: const EdgeInsets.symmetric(vertical: 4),
-                        leading: Container(
+                        leading: CoverArt(
+                          path: song.imagePath,
                           width: 48,
                           height: 48,
-                          decoration: BoxDecoration(
-                            color: Colors.grey[850],
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: const Icon(Icons.music_note_rounded,
-                              color: Color(0xFF1DB954), size: 22),
+                          radius: 8,
                         ),
                         title: Text(song.title,
                             style: const TextStyle(color: Colors.white)),
-                        subtitle: Text(song.artist,
-                            style: TextStyle(color: Colors.grey[500])),
+                        subtitle: Text(
+                          "${song.artist} • ${song.album} (${song.year})",
+                          style: TextStyle(color: Colors.grey[500]),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         trailing: const Icon(Icons.play_circle_fill_rounded,
                             color: Color(0xFF1DB954), size: 32),
                         onTap: () {
@@ -541,18 +565,18 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 20),
           _buildLibraryTile(
-            Icons.favorite_rounded,
-            "Liked Songs",
-            "Your saved songs",
-            const Color(0xFF7B1FA2),
-            () => Navigator.push(context, _fadeRoute(const FavoritesScreen())),
+            imagePath: allSongs[0].imagePath,
+            title: "Liked Songs",
+            subtitle: "Your saved songs",
+            color: const Color(0xFF7B1FA2),
+            onTap: () => Navigator.push(context, _fadeRoute(const FavoritesScreen())),
           ),
           _buildLibraryTile(
-            Icons.radio_rounded,
-            "Live Radio",
-            "Indian stations • Live",
-            const Color(0xFFE65100),
-            () => Navigator.push(context, _fadeRoute(const RSSScreen())),
+            imagePath: "assets/images/playlists/top_hits.jpg",
+            title: "Live Radio",
+            subtitle: "Indian stations • Live",
+            color: const Color(0xFFE65100),
+            onTap: () => Navigator.push(context, _fadeRoute(const RSSScreen())),
           ),
           const SizedBox(height: 20),
           const Divider(color: Colors.grey),
@@ -568,11 +592,11 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 12),
           ...playlists.map((name) => _buildLibraryTile(
-                Icons.queue_music_rounded,
-                name,
-                "4 songs",
-                const Color(0xFF1DB954),
-                () => Navigator.push(
+                imagePath: _playlistImage(name),
+                title: name,
+                subtitle: "4 songs",
+                color: const Color(0xFF1DB954),
+                onTap: () => Navigator.push(
                     context, _fadeRoute(PlaylistScreen(playlistName: name))),
               )),
         ],
@@ -580,23 +604,26 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildLibraryTile(
-    IconData icon,
-    String title,
-    String subtitle,
-    Color color,
-    VoidCallback onTap,
-  ) {
+  Widget _buildLibraryTile({
+    required String imagePath,
+    required String title,
+    required String subtitle,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(vertical: 4),
       leading: Container(
-        width: 48,
-        height: 48,
         decoration: BoxDecoration(
-          color: color.withOpacity(0.15),
+          border: Border.all(color: color.withOpacity(0.35), width: 1),
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Icon(icon, color: color, size: 24),
+        child: CoverArt(
+          path: imagePath,
+          width: 48,
+          height: 48,
+          radius: 10,
+        ),
       ),
       title: Text(title,
           style: const TextStyle(
